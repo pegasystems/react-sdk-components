@@ -263,6 +263,7 @@ export default function Multiselect(props) {
       fullWidth
       options={itemsTree}
       disableCloseOnSelect
+      isOptionEqualToValue={(option: any, val: any) => option?.id === val?.id}
       // getOptionSelected={(option: any, val: any) => option?.primary === val?.primary}
       getOptionLabel={(option: any) => option?.primary}
       onChange={handleChange}
