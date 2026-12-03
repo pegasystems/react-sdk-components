@@ -3,7 +3,6 @@ import { TextField } from '@mui/material';
 import MenuItem from '@mui/material/MenuItem';
 import isDeepEqual from 'fast-deep-equal/react';
 import Utils from '../../helpers/utils';
-import { getDataPage } from '../../helpers/data_page';
 import handleEvent from '../../helpers/event-utils';
 import { getComponentFromMap } from '../../../bridge/helpers/sdk_component_map';
 import type { PConnFieldProps } from '../../../types/PConnProps';
@@ -140,20 +139,34 @@ export default function Dropdown(props: DropdownProps) {
 
   useEffect(() => {
     if (listType !== 'associated' && typeof datasource === 'string') {
-      getDataPage(datasource, parameters, context).then((results: any) => {
-        const optionsData: any[] = [];
-        const displayColumn = getDisplayFieldsMetaData(columns);
-        optionsData.push(getPlaceholderOption());
-        results?.forEach(element => {
-          const val = element[displayColumn.primary]?.toString();
-          const obj = {
-            key: element[displayColumn.key] || element.pyGUID,
-            value: val
-          };
-          optionsData.push(obj);
+      // Same config as Constellation's Dropdown; 'form' scopes the cached DataApi instance and its results to this context
+      const dataConfig: any = {
+        dataSource: datasource,
+        parameters: parameters ?? {},
+        matchPosition: 'contains',
+        listType,
+        columns,
+        cacheLifeSpan: 'form',
+        deferDatasource,
+        maxResultsDisplay: '5000'
+      };
+      PCore.getDataApi()
+        .init(dataConfig, context)
+        .then((dataApiObj: any) => dataApiObj.fetchData(''))
+        .then((response: any) => {
+          const optionsData: any[] = [];
+          const displayColumn = getDisplayFieldsMetaData(columns);
+          optionsData.push(getPlaceholderOption());
+          response?.data?.forEach(element => {
+            const val = element[displayColumn.primary]?.toString();
+            const obj = {
+              key: element[displayColumn.key] || element.pyGUID,
+              value: val
+            };
+            optionsData.push(obj);
+          });
+          setOptions(optionsData);
         });
-        setOptions(optionsData);
-      });
     }
   }, []);
 
