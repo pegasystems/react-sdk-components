@@ -273,9 +273,22 @@ export default function AutoComplete(props: AutoCompleteProps) {
 
   useEffect(() => {
     if (!displayMode && listType !== 'associated') {
-      getDataPage(datasource, parameters, context)
-        .then((results: any) => {
-          setOptions(buildOptionsFromResults(results));
+      // Same DataApi config as Dropdown: the whole list is loaded once and MUI filters it on the client
+      const dataConfig: any = {
+        dataSource: datasource,
+        parameters: parameters ?? {},
+        matchPosition: 'contains',
+        listType,
+        columns,
+        cacheLifeSpan: 'form',
+        deferDatasource,
+        maxResultsDisplay: '5000'
+      };
+      PCore.getDataApi()
+        .init(dataConfig, context)
+        .then((dataApiObj: any) => dataApiObj.fetchData(''))
+        .then((response: any) => {
+          setOptions(buildOptionsFromResults(response?.data));
         })
         .catch(e => {
           console.error(e);
