@@ -7,5 +7,8 @@
 *   **Fixed `Multiselect` not seeding default page instructions for rows already selected on mount. `selectionList` is now set in state props before setting the reference list.**
     * Github: [PR-708](https://github.com/pegasystems/react-sdk-components/pull/708)
 
+*   **Fixed required `Multiselect` validation not appearing after the last selected item is removed. Selection changes now trigger validation and display the field-level message.**
+    * Github: [PR-709](https://github.com/pegasystems/react-sdk-components/pull/709)
+
 *   **Fixed `FieldGroupTemplate` not including the list's `uniqueField` in default page instructions. New rows now receive a unique UUID.**
     * Github: [PR-708](https://github.com/pegasystems/react-sdk-components/pull/708)
