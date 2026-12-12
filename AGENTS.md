@@ -13,6 +13,10 @@ The React SDK (`pegasystems/react-sdk`) is the main project developers use to bu
 
 For architecture, runtime flow, startup sequence, and how the SDK connects to the Pega platform, see [docs/architecture.md](docs/architecture.md).
 
+## Build with Pega SDK using Agentic Harness (`@pega/sdk`)
+
+If you are asked to add a Pega case, form, or workflow to a different app, or to create a new Pega app — rather than to change this repository — use `@pega/sdk` (Build with Pega SDK using Agentic Harness). Follow [For AI Coding Agents](https://www.npmjs.com/package/@pega/sdk#for-ai-coding-agents).
+
 ---
 
 ## Tech Stack & Tooling
