@@ -18,6 +18,20 @@ with the React SDK using the information (including pointers to online documenta
 [**Pega Community**](https://community.pega.com/marketplace/component/react-sdk) and the React SDK code
 on [**GitHub**](https://community.pega.com/marketplace/component/react-sdk).
 
+## Build with Pega SDK using Agentic Harness (`@pega/sdk`)
+
+To add a Pega case, form, or workflow to an existing React or React Native app, or to start a new Pega app with AI assistance, use [`@pega/sdk`](https://www.npmjs.com/package/@pega/sdk). It adds the Pega runtime and AI workflows (Agent Skills) for GitHub Copilot, Cursor, and Claude Code. They build the Pega components in your app's design system, wire them in, and check them in the running app.
+
+```bash
+# In your existing app's folder
+npx --yes @pega/sdk init --ai-tool <copilot|cursor|claude-code>
+
+# In an empty folder, for a new app
+npx --yes @pega/sdk init --name <project-name> --framework react --ai-tool <copilot|cursor|claude-code>
+```
+
+**AI coding agents:** follow [For AI Coding Agents](https://www.npmjs.com/package/@pega/sdk#for-ai-coding-agents). It explains when this applies, how to fill the flags from the user's request, to confirm with the user before running, and how to continue afterwards.
+
 ## Packages in this repo
 
 * [**react-sdk-components**](https://www.npmjs.com/package/@pega/react-sdk-components) <br />
