@@ -195,6 +195,7 @@ export default function SimpleTableManual(props: PropsWithChildren<SimpleTableMa
   const defaultActionId = editType === 'action' ? editModeConfig?.defaultAction : undefined;
   const editActionId = editType === 'action' && editModeConfig?.useSeparateActionForEdit ? editModeConfig?.editAction : editModeConfig?.defaultAction;
   const configFields = getConfigFields(rawFields, contextClass, primaryFieldsViewIndex);
+  const addLabel = targetClassLabel ? localizedVal('Add {0}', 'SimpleTable').replace('{0}', targetClassLabel) : localizedVal('Add', 'SimpleTable');
 
   const fieldsWithPropNames = rawFields.map((field, index) => {
     return { ...resolvedFields[index], propName: field.config.value.replace('@P .', '') };
@@ -400,9 +401,7 @@ export default function SimpleTableManual(props: PropsWithChildren<SimpleTableMa
           item = { ...item, config: { ...item.config, label: '', displayMode: readOnlyMode || allowEditingInModal ? 'DISPLAY_ONLY' : undefined } };
           const referenceListData = getReferenceList(pConn);
           const isDatapage = referenceListData.startsWith('D_');
-          const pageReferenceValue = isDatapage
-            ? `${referenceListData}[${index}]`
-            : `${pConn.getPageReference()}${referenceListData.substring(referenceListData.lastIndexOf('.'))}[${index}]`;
+          const pageReferenceValue = isDatapage ? `${referenceListData}[${index}]` : `${pConn.getPageReference()}${referenceListData}[${index}]`;
           const config = {
             meta: item,
             options: {
@@ -753,7 +752,7 @@ export default function SimpleTableManual(props: PropsWithChildren<SimpleTableMa
       {showAddRowButton && (
         <div style={{ fontSize: '1rem' }}>
           <Link style={{ cursor: 'pointer' }} onClick={addRecord} underline='hover'>
-            + {localizedVal('Add', localeCategory)}
+            + {localizedVal(addLabel, localeCategory)}
           </Link>
         </div>
       )}
