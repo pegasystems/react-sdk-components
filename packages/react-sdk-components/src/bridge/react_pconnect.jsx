@@ -9,6 +9,8 @@ import StoreContext from './Context/StoreContext';
 
 // const pathToComponents = "../../../../../src/components";  /* When bridge was local, it was "../components" */
 
+const MULTI_SELECT = 'Multiselect';
+
 // For now, NOT doing lazy loading - needs some work on the loader to work with TypeScript
 // As we add components, we'll need to import them here and add to the switch statement
 //    below in getComponent!
@@ -200,6 +202,9 @@ class PConnect extends Component {
 
   componentDidMount() {
     this.c11nEnv.addFormField();
+    if (this.c11nEnv?.meta?.type === MULTI_SELECT && this.c11nEnv.meta?.config?.selectionList) {
+      this.c11nEnv.setStateProps({ selectionList: this.c11nEnv.meta.config.selectionList });
+    }
     setVisibilityForList(this.c11nEnv, true);
   }
 
