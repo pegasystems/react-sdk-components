@@ -1,4 +1,4 @@
-import React, { type PropsWithChildren, useEffect, useState } from 'react';
+import React, { type PropsWithChildren, useState } from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
@@ -27,12 +27,6 @@ export default function Assignment(props: PropsWithChildren<AssignmentProps>) {
   const { getPConnect, children, itemKey = '', isInModal = false, banners = [] } = props;
   const validationMessages = useValidationBanner(itemKey);
   const thePConn = getPConnect();
-
-  const [bHasNavigation, setHasNavigation] = useState(false);
-  const [actionButtons, setActionButtons] = useState([]);
-  const [bIsVertical, setIsVertical] = useState(false);
-  const [arCurrentStepIndicies, setArCurrentStepIndicies] = useState<any[]>([]);
-  const [arNavigationSteps, setArNavigationSteps] = useState<any[]>([]);
 
   const actionsAPI = thePConn.getActionsApi();
   const localizedVal = PCore.getLocaleUtils().getLocaleValue;
@@ -95,52 +89,16 @@ export default function Assignment(props: PropsWithChildren<AssignmentProps>) {
   useScrolltoTop(scrollId, children);
   useFocusFirstField('Assignment', currentAssignmentViewName);
 
-  useEffect(() => {
-    if (children) {
-      const firstChild = Array.isArray(children) ? children[0] : children;
-      const oWorkItem = firstChild.props.getPConnect();
-      const oWorkData = oWorkItem.getDataObject();
-      const oData: any = thePConn.getDataObject(''); // 1st arg empty string until typedefs allow it to be optional
-      const caseInfo = oData?.caseInfo;
-      if (!oWorkData?.caseInfo || oWorkData.caseInfo.assignments === null || !caseInfo) {
-        return;
-      }
-
-      // Set action buttons
-      if (caseInfo.actionButtons) {
-        setActionButtons(caseInfo.actionButtons);
-      }
-
-      // Handle navigation setup
-      const navigation = caseInfo.navigation;
-      if (!navigation) {
-        setHasNavigation(false);
-        return;
-      }
-
-      const isStandardTemplate = navigation.template?.toLowerCase() === 'standard';
-      const hasSingleStep = navigation.steps?.length === 1;
-      const shouldHideNavigation = isStandardTemplate || hasSingleStep;
-
-      setHasNavigation(!shouldHideNavigation);
-
-      if (shouldHideNavigation) {
-        return;
-      }
-
-      // set vertical navigation
-      const isVerticalTemplate = navigation.template?.toLowerCase() === 'vertical';
-      setIsVertical(isVerticalTemplate);
-
-      if (navigation.steps) {
-        const steps = JSON.parse(JSON.stringify(navigation.steps));
-        const formedSteps = getStepsInfo(steps);
-        setArNavigationSteps(formedSteps);
-      }
-
-      setArCurrentStepIndicies(findCurrentIndicies(arNavigationSteps, arCurrentStepIndicies, 0));
-    }
-  }, [children]);
+  // Read navigation and action buttons from the store on every render (as Constellation does) instead of copying them into
+  // state, so the steps always match the view being rendered.
+  const { CASE_INFO } = PCore.getConstants();
+  const navigation: any = thePConn.getValue(CASE_INFO.NAVIGATION, ''); // 2nd arg empty string until typedef allows optional
+  const actionButtons: any = thePConn.getValue(CASE_INFO.ACTION_BUTTONS, '') || [];
+  const navigationTemplate = navigation?.template?.toLowerCase();
+  const bHasNavigation = !!navigation && navigationTemplate !== 'standard' && navigation.steps?.length !== 1;
+  const bIsVertical = navigationTemplate === 'vertical';
+  const arNavigationSteps = bHasNavigation && navigation.steps ? getStepsInfo(JSON.parse(JSON.stringify(navigation.steps))) : [];
+  const arCurrentStepIndicies = findCurrentIndicies(arNavigationSteps, [], 0);
 
   function showToast(message: string) {
     const theMessage = `Assignment: ${message}`;
