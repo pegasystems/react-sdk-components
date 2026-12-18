@@ -6,6 +6,8 @@ module.exports = {
   transform: {
     '^.+\\.(t|j)sx?$': 'ts-jest'
   },
+  // lodash-es ships only ES modules, so it must be transformed for Jest
+  transformIgnorePatterns: ['/node_modules/(?!lodash-es/)'],
   setupFilesAfterEnv: ['<rootDir>/packages/react-sdk-components/tests/setupTests.js'],
   coverageDirectory: 'tests/coverage'
 };
