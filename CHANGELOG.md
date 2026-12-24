@@ -14,4 +14,4 @@
     * Github: [PR-708](https://github.com/pegasystems/react-sdk-components/pull/708)
 
 *   **Fixed screen readers not announcing the `RadioButtons` group label. The field now renders as a `fieldset` labelled by its visible label, replacing the `radiogroup` role.**
-    * Github: [PR-726](https://github.com/pegasystems/react-sdk-components/pull/726)
+    * Github: [PR-734](https://github.com/pegasystems/react-sdk-components/pull/734)
