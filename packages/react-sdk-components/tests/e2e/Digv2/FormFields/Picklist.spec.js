@@ -58,11 +58,11 @@ test.describe('E2E test', () => {
     await picklistAs.click();
     await page.getByRole('option', { name: 'RadioButtons' }).click();
 
-    const radiobutton = page.locator('div[role="radiogroup"] >> nth=0');
+    const radiobutton = page.locator('fieldset.MuiFormControl-root >> nth=0');
     const requiredDateInput = radiobutton.locator('label >> nth=0');
     await requiredDateInput.click();
 
-    const radiobutton2 = page.locator('div[role="radiogroup"] >> nth=1');
+    const radiobutton2 = page.locator('fieldset.MuiFormControl-root >> nth=1');
     const requiredDateInput2 = radiobutton2.locator('label >> nth=1');
     await requiredDateInput2.click();
 
