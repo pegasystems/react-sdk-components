@@ -17,11 +17,11 @@ test.describe('E2E test', () => {
 
     await page.locator('button:has-text("next")').click();
 
-    const phonenumber = page.locator('div[role="radiogroup"] >> nth=0');
+    const phonenumber = page.locator('fieldset.MuiFormControl-root >> nth=0');
     const requiredInput = phonenumber.locator('label >> span >> input >> nth=1');
     await requiredInput.click();
 
-    const tradeIn = page.locator('div[role="radiogroup"] >> nth=1');
+    const tradeIn = page.locator('fieldset.MuiFormControl-root >> nth=1');
     const tradeInInput = tradeIn.locator('label >> span >> input >> nth=1');
     await tradeInInput.click();
 

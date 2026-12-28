@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { Radio, RadioGroup, FormControl, FormControlLabel, FormLabel, FormHelperText } from '@mui/material';
 
 import Utils from '../../helpers/utils';
@@ -55,6 +55,9 @@ export default function RadioButtons(props: RadioButtonsProps) {
     messageConfig = {}
   } = props;
   const [theSelectedButton, setSelectedButton] = useState(value);
+  const id = useId();
+  const labelId = `${id}-label`;
+  const helperTextId = `${id}-info`;
 
   const thePConn = getPConnect();
   const theConfigProps = thePConn.getConfigProps();
@@ -122,8 +125,10 @@ export default function RadioButtons(props: RadioButtonsProps) {
   if (variant === 'card') {
     const stateProps = thePConn.getStateProps();
     return (
-      <div>
-        <h4 style={{ marginTop: 0, marginBottom: 0 }}>{label}</h4>
+      <fieldset aria-labelledby={labelId} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
+        <h4 id={labelId} style={{ marginTop: 0, marginBottom: 0 }}>
+          {label}
+        </h4>
         <div id='selectable-card' style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1rem' }}>
           <SelectableCard
             hideFieldLabels={hideFieldLabels}
@@ -145,14 +150,25 @@ export default function RadioButtons(props: RadioButtonsProps) {
             setIsRadioCardSelected={displayMode !== 'DISPLAY_ONLY' ? setSelectedButton : undefined}
           />
         </div>
-      </div>
+      </fieldset>
     );
   }
 
   return (
-    <FormControl variant='standard' error={status === 'error'} required={required} sx={getFormControlSx(status)}>
-      <FormLabel component='legend'>{label}</FormLabel>
-      <RadioGroup value={theSelectedButton} onChange={handleChange} onBlur={!readOnly ? handleBlur : undefined} row={inline}>
+    <FormControl
+      component='fieldset'
+      variant='standard'
+      error={status === 'error'}
+      required={required}
+      sx={getFormControlSx(status)}
+      aria-labelledby={labelId}
+      aria-describedby={helperTextToDisplay ? helperTextId : undefined}
+    >
+      <FormLabel component='span' id={labelId}>
+        {label}
+      </FormLabel>
+      {/* role='none' so the fieldset is the only labelled container; an unnamed nested radiogroup hides the group label from screen readers */}
+      <RadioGroup role='none' value={theSelectedButton} onChange={handleChange} onBlur={!readOnly ? handleBlur : undefined} row={inline}>
         {theOptions.map(theOption => {
           return (
             <FormControlLabel
@@ -168,7 +184,7 @@ export default function RadioButtons(props: RadioButtonsProps) {
           );
         })}
       </RadioGroup>
-      <FormHelperText>{helperTextToDisplay}</FormHelperText>
+      <FormHelperText id={helperTextId}>{helperTextToDisplay}</FormHelperText>
     </FormControl>
   );
 }

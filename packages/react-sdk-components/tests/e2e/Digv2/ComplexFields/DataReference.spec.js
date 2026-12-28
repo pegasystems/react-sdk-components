@@ -52,7 +52,7 @@ test.describe('E2E test', () => {
 
     await expect(await tableCell.textContent()).toContain('Item');
 
-    const radiobutton = await page.locator('div[role="radiogroup"]');
+    const radiobutton = await page.locator('fieldset.MuiFormControl-root');
     const requiredDateInput = await radiobutton.locator('label >> span >> input >> nth=1');
     await requiredDateInput.click();
 
