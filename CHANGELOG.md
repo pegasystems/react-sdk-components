@@ -15,3 +15,6 @@
 
 *   **Fixed screen readers not announcing the `RadioButtons` group label. The field now renders as a `fieldset` labelled by its visible label, replacing the `radiogroup` role.**
     * Github: [PR-734](https://github.com/pegasystems/react-sdk-components/pull/734)
+
+*   **Fixed `Assignment` remounting the form when navigating between steps in a multi-step form, which ran mount-time side effects twice (for example, duplicate `Multiselect` page instructions). Navigation and action buttons are now read from the store on every render, and `MultiStep` renders the current step's `AssignmentCard` once in a fixed position.**
+    * Github: [PR-735](https://github.com/pegasystems/react-sdk-components/pull/735)

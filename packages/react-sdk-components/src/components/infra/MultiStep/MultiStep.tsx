@@ -100,36 +100,13 @@ export default function MultiStep(props: PropsWithChildren<MultiStepProps>) {
               );
             })}
           </div>
-          {arNavigationSteps.map(mainStep => {
-            return (
-              <React.Fragment key={mainStep.actionID}>
-                {mainStep.steps && (
-                  <ul style={{ paddingInlineStart: '0rem', marginLeft: '35px' }}>
-                    {mainStep.steps.map(subStep => (
-                      <li className='psdk-sub-step-list'>
-                        <div style={{ display: 'inline-flex' }}>
-                          {subStep.visited_status === 'current' && <img className='psdk-current-svg-icon' src='{svgCurrent}' />}
-                          {subStep.visited_status !== 'current' && <img className='psdk-not-current-svg-icon' src='{svgNotCurrent}' />}
-                          {subStep.visited_status === 'current' && <label className='psdk-sub-step-current'>{subStep.name}</label>}
-                          {subStep.visited_status !== 'current' && <label className='psdk-sub-step-not-current'>{subStep.name}</label>}
-                        </div>
-                        {subStep.visited_status === 'current' && (
-                          <AssignmentCard getPConnect={getPConnect} itemKey={itemKey} actionButtons={actionButtons} onButtonPress={buttonPress}>
-                            {children}
-                          </AssignmentCard>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {!mainStep?.steps && mainStep.ID === currentStep?.ID && (
-                  <AssignmentCard getPConnect={getPConnect} itemKey={itemKey} actionButtons={actionButtons} onButtonPress={buttonPress}>
-                    {children}
-                  </AssignmentCard>
-                )}
-              </React.Fragment>
-            );
-          })}
+          {/* Rendered once at a fixed position in the tree (as Cosmos MultiStepForm does), so moving between steps
+              re-renders the view instead of remounting it under another step's slot */}
+          {currentStep && (
+            <AssignmentCard getPConnect={getPConnect} itemKey={itemKey} actionButtons={actionButtons} onButtonPress={buttonPress}>
+              {children}
+            </AssignmentCard>
+          )}
         </div>
       )}
     </div>
