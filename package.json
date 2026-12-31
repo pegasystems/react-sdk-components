@@ -134,7 +134,7 @@
   },
   "overrides": {
     "serialize-javascript": "^7.0.3",
-    "ws": "^8.21.3",
+    "ws": "^8.23.4",
     "websocket-driver": "^0.7.5",
     "uuid": "^11.1.1",
     "qs": "^6.15.3",
